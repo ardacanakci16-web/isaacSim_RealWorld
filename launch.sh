@@ -2,7 +2,7 @@
 # Isaac Sim + Cesium Harita Başlatma Scripti
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-USD_PATH="${SCRIPT_DIR}/esentepe_harita.usd"
+USD_PATH="${SCRIPT_DIR}/UçakHarita.usd"
 ISAAC_SIM_PATH="${ISAAC_SIM_PATH:-$HOME/isaacsim}"
 
 if [ ! -d "$ISAAC_SIM_PATH" ]; then

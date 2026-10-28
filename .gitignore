@@ -1,25 +1,11 @@
-# NVIDIA Omniverse / Isaac Sim caches & logs
-*.log
-.cache/
-data/
-Kit/
-NVIDIA/
-
-# Python
+# Python & Virtual Environment
+.venv/
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.env
-venv/
-ENV/
 
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# OS
-.DS_Store
-Thumbs.db
+# Large raw sensor frames inside timestamped capture runs
+# Keep poses.txt and latest sample run (20261028_112823) tracked in git
+data/uav_capture/*/rgb/*.png
+data/uav_capture/*/lidar/*.npy
+!data/uav_capture/20261028_112823/rgb/*.png
+!data/uav_capture/20261028_112823/lidar/*.npy
