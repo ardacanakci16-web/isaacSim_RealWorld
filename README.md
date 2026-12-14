@@ -91,8 +91,11 @@ Parametrik 3B İHA modellerini üretmek ve Isaac Sim üzerinde coğrafi referans
 ```bash
 python src/generate_models.py
 chmod +x launch.sh
+export CESIUM_ION_TOKEN=<ion.cesium.com'dan aldığın token>
 ./launch.sh
 ```
+
+> Cesium ion token'ı sahne dosyasında tutulmaz. `launch.sh`, [`scripts/open_stage_with_token.py`](scripts/open_stage_with_token.py) ile token'ı `CESIUM_ION_TOKEN` ortam değişkeninden okuyup sadece oturum katmanına (session layer) yazar; sahne kaydedilse bile token `.usd` dosyasına girmez.
 
 Isaac Sim açıldıktan sonra **Window -> Script Editor** üzerinden sırasıyla:
 1. [`scripts/KameraVeLidarTakipScripti.py`](scripts/KameraVeLidarTakipScripti.py): İkinci bir `Alt Kamera` viewport penceresi açar ve RTX LiDAR nokta bulutu çizimini (`RtxLidarDebugDrawPointCloud`) etkinleştirir.

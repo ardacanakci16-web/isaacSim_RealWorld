@@ -12,6 +12,11 @@ if [ ! -d "$ISAAC_SIM_PATH" ]; then
     exit 1
 fi
 
+if [ -z "$CESIUM_ION_TOKEN" ]; then
+    echo "Uyarı: CESIUM_ION_TOKEN tanımlı değil, Cesium haritası yüklenmeyecek."
+    echo "  export CESIUM_ION_TOKEN=<ion.cesium.com'dan aldığın token>"
+fi
+
 echo "Isaac Sim başlatılıyor..."
 echo "USD Sahnesi: $USD_PATH"
 
@@ -21,5 +26,5 @@ __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ./isaac-sim.sh \
     --/app/useFabricSceneDelegate=true \
     --enable cesium.usd.plugins \
     --enable cesium.omniverse \
-    --exec "open_stage.py $USD_PATH"
+    --exec "${SCRIPT_DIR}/scripts/open_stage_with_token.py $USD_PATH"
 
